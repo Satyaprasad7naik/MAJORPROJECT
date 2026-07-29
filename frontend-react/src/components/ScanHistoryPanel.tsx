@@ -19,7 +19,7 @@ interface ScanHistoryPanelProps {
 export default function ScanHistoryPanel({ onClose, onSelectScan }: ScanHistoryPanelProps) {
     const [scans, setScans] = useState<ScanSummary[]>([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [ or, setError] = useState<string | null>(null);
 
     useEffect(() => {
         setLoading(true);
@@ -29,7 +29,7 @@ export default function ScanHistoryPanel({ onClose, onSelectScan }: ScanHistoryP
                 setScans(data.scans || []);
                 setLoading(false);
             })
-            .catch(err => {
+            .catch(() => {
                 setError('Failed to load scan history');
                 setLoading(false);
             });
@@ -71,9 +71,9 @@ export default function ScanHistoryPanel({ onClose, onSelectScan }: ScanHistoryP
                         </div>
                     )}
 
-                    {error && <div className="history-error">{error}</div>}
+                    { or && <div className="history- or">{ or}</div>}
 
-                    {!loading && !error && scans.length === 0 && (
+                    {!loading && ! or && scans.length === 0 && (
                         <div className="history-empty">
                             <p>No past scans found.</p>
                             <p className="history-empty-sub">Run a Sentinel scan to see it here.</p>

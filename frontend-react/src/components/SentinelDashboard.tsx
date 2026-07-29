@@ -101,7 +101,7 @@ export default function SentinelDashboard({ historicalScan, onBackToLive }: Sent
     const [detections, setDetections] = useState<Detection[]>([]);
     const [clusters, setClusters] = useState<ThreatCluster[]>([]);
     const [narrative, setNarrative] = useState<Narrative | null>(null);
-    const [missionPlan, setMissionPlan] = useState<MissionPlan[]>([]);
+    const [_missionPlan, setMissionPlan] = useState<MissionPlan[]>([]);
     const [scanCount, setScanCount] = useState(0);
     const [phase, setPhase] = useState<string>('idle');
     const [progress, setProgress] = useState({ completed: 0, total: 0 });
@@ -381,17 +381,6 @@ export default function SentinelDashboard({ historicalScan, onBackToLive }: Sent
 
     // ─── Skeleton cards while loading ───────────────────────────────────
 
-    const renderSkeletons = () => {
-        const pending = missionPlan.filter(m => !detections.find(d => d.mission_id === m.id));
-        if (!pending.length) return null;
-        return pending.map(m => (
-            <div key={`skel-${m.id}`} className="detection-card skeleton">
-                <div className="skeleton-line w60" />
-                <div className="skeleton-line w80" />
-                <div className="skeleton-line w40" />
-            </div>
-        ));
-    };
 
     // ─── Main Render ────────────────────────────────────────────────────
 

@@ -77,7 +77,7 @@ class LLMService:
             logger.error("LLM Service not configured (no API key found).")
             return "LLM Service not configured."
 
-        selected_model = model_name or self.model_name
+        selected_model = model_name or getattr(self, "model_name", "gemini-1.5-pro")
         logger.info(f"LLM [{self.provider}] using model [{selected_model}] generating response...")
         
         # Retry logic for rate-limit (429/503) – up to 5 attempts

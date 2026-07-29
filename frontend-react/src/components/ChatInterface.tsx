@@ -63,7 +63,7 @@ export default function ChatInterface({ domain }: ChatInterfaceProps) {
             if (data.status === 'success') {
                 toast.success('Query executed successfully!');
             } else if (data.status === 'needs_clarification') {
-                toast.info('Need more information');
+                toast('Need more information');
             } else {
                 toast.error('Query failed');
             }
